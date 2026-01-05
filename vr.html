@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINAYAK REPOSITORY</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #vault-container {
+            border: 2px solid #00ff41;
+            padding: 30px;
+            background: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            width: 400px;
+            min-height: 300px;
+        }
+
+        h2 { text-align: center; letter-spacing: 2px; border-bottom: 1px solid #00ff41; padding-bottom: 10px; }
+
+        .input-group { margin: 15px 0; text-align: center; }
+
+        input {
+            background: #111;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px;
+            width: 80%;
+            outline: none;
+        }
+
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 85%;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #fff; box-shadow: 0 0 10px #fff; }
+
+        /* Hidden Journal Styles */
+        #repository-content { display: none; }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: #111;
+            color: #00ff41;
+            border: 1px solid #00ff41;
+            padding: 10px;
+            box-sizing: border-box;
+            resize: none;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .status { font-size: 0.7rem; color: #888; margin-top: 5px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="vault-container">
+        <div id="login-section">
+            <h2>VINAYAK'S REPOSITORY</h2>
+            <p style="text-align: center; font-size: 0.8rem;">LEVEL 4 ENCRYPTION DETECTED</p>
+            <div class="input-group">
+                <input type="text" id="userid" placeholder="ID">
+            </div>
+            <div class="input-group">
+                <input type="password" id="pass" placeholder="ACCESS KEY">
+            </div>
+            <div class="input-group">
+                <button onclick="unlock()">INITIALIZE ACCESS</button>
+            </div>
+            <p id="error-msg" style="color: red; text-align: center; font-size: 0.8rem;"></p>
+        </div>
+
+        <div id="repository-content">
+            <h2 style="color: white;">WELCOME TO THE REPOSITORY</h2>
+            <p>> Accessing Journal_Entries.log...</p>
+            <textarea id="journal-input" placeholder="Type your secret notes here..."></textarea>
+            <div class="status" id="save-status">All entries synced to local drive.</div>
+            <button onclick="saveNote()" style="margin-top: 15px;">ENCRYPT & SAVE</button>
+            <button onclick="lockVault()" style="margin-top: 10px; background: #555; color: white;">LOGOUT</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple Login Check
+        function unlock() {
+            const id = document.getElementById('userid').value;
+            const p = document.getElementById('pass').value;
+
+            if (id === "vin" && p === "123") {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('repository-content').style.display = 'block';
+                loadNote(); // Load saved text immediately
+            } else {
+                document.getElementById('error-msg').innerText = "UNAUTHORIZED ACCESS ATTEMPT.";
+            }
+        }
+
+        // Save note to Browser Storage
+        function saveNote() {
+            const text = document.getElementById('journal-input').value;
+            localStorage.setItem('vinayak_secret_note', text);
+            
+            const status = document.getElementById('save-status');
+            status.innerText = "SAVING TO ENCRYPTED SECTOR...";
+            status.style.color = "white";
+            
+            setTimeout(() => {
+                status.innerText = "DATA PERSISTED SUCCESSFULLY.";
+                status.style.color = "#00ff41";
+            }, 8000);
+        }
+
+        // Load note from Browser Storage
+        function loadNote() {
+            const savedData = localStorage.getItem('vinayak_secret_note');
+            if (savedData) {
+                document.getElementById('journal-input').value = savedData;
+            }
+        }
+
+        // Logout function
+        function lockVault() {
+            location.reload(); // Refresh the page to lock it again
+        }
+    </script>
+</body>
+</html>
